@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursor Lab | Premium Cursor Testing Playground</title>
+  <meta name="description" content="An interactive, high-fidelity playground to test, configure, and generate code for CSS cursor styles, custom cursors, and particle trails.">
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons for modern look -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- Interactive custom cursor and trail element -->
+  <div id="custom-cursor-container">
+    <div id="custom-cursor-dot"></div>
+    <div id="custom-cursor-ring"></div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-logo">
+      <div class="logo-icon"><i class="fa-solid fa-arrow-pointer"></i></div>
+      <h1>Cursor <span>Lab</span></h1>
+    </div>
+    <p class="subtitle">The ultimate CSS cursor playground and dynamic trail designer</p>
+    <div class="header-actions">
+      <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- Row 1: The Interactive Test Pad -->
+    <section class="card test-pad-section">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Interactive Test Pad</h2>
+        <div class="pad-status">
+          <span class="coordinate-badge">X: <span id="coord-x">0</span></span>
+          <span class="coordinate-badge">Y: <span id="coord-y">0</span></span>
+          <span class="coordinate-badge">Target: <span id="coord-target">None</span></span>
+        </div>
+      </div>
+      <div id="test-pad" class="test-pad">
+        <div class="pad-overlay-text">
+          <p>Move your mouse around, click, or drag here</p>
+          <span class="subtext">Configure your custom cursor and trails in the panel below to see them here!</span>
+        </div>
+        <!-- Active cursor trail canvas -->
+        <canvas id="trail-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Row 2: Standard CSS Cursors & Custom Cursor Lab -->
+    <div class="two-column-layout">
+      <!-- Column 1: Customizer Lab -->
+      <section class="card config-section">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-sliders"></i> Custom Cursor Lab</h2>
+        </div>
+        <div class="card-body">
+          <!-- Custom Cursor Builder -->
+          <div class="config-group">
+            <h3>1. Cursor Shape & Appearance</h3>
+            <div class="control-grid">
+              <label for="cursor-preset">Preset Design:</label>
+              <select id="cursor-preset" class="form-control">
+                <option value="default">Default Circle & Ring</option>
+                <option value="dot-only">Simple Dot</option>
+                <option value="ring-only">Expanding Ring</option>
+                <option value="emoji">Custom Emoji</option>
+                <option value="crosshair">Neon Crosshair</option>
+                <option value="disabled">System Default Only</option>
+              </select>
+            </div>
+
+            <!-- Emoji input, shown only when emoji is selected -->
+            <div id="emoji-control" class="control-grid hidden">
+              <label for="cursor-emoji">Emoji Character:</label>
+              <div class="emoji-picker-row">
+                <input type="text" id="cursor-emoji" class="form-control" value="✨" maxlength="2">
+                <div class="emoji-quick-select">
+                  <span class="quick-emoji">✨</span>
+                  <span class="quick-emoji">🎯</span>
+                  <span class="quick-emoji">🚀</span>
+                  <span class="quick-emoji">🔥</span>
+                  <span class="quick-emoji">👾</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-grid">
+              <label for="cursor-color">Primary Color:</label>
+              <div class="color-picker-wrapper">
+                <input type="color" id="cursor-color" value="#6366f1">
+                <span id="color-hex">#6366f1</span>
+              </div>
+            </div>
+
+            <div class="control-grid">
+              <label for="cursor-size">Cursor Size (px):</label>
+              <div class="range-wrapper">
+                <input type="range" id="cursor-size" min="8" max="64" value="20">
+                <span class="range-value" id="size-val">20px</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trail Customizer -->
+          <div class="config-group">
+            <h3>2. Dynamic Trail Effects</h3>
+            <div class="control-grid">
+              <label for="trail-type">Trail Animation:</label>
+              <select id="trail-type" class="form-control">
+                <option value="none">No Trail</option>
+                <option value="sparkle">Magic Sparkles</option>
+                <option value="particles">Neon Floating Particles</option>
+                <option value="ribbon">Elastic Ghost Ring</option>
+                <option value="bubble">Floating Bubbles</option>
+              </select>
+            </div>
+
+            <div class="control-grid">
+              <label for="trail-density">Density / Length:</label>
+              <div class="range-wrapper">
+                <input type="range" id="trail-density" min="5" max="50" value="20">
+                <span class="range-value" id="density-val">20</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CSS Output -->
+          <div class="config-group">
+            <h3>3. Generated CSS</h3>
+            <div class="css-output-box">
+              <pre><code id="css-code-display">/* Enable custom cursor */
+body {
+  cursor: none;
+}
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  background: #6366f1;
+  border-radius: 50%;
+}</code></pre>
+              <button id="copy-css-btn" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-copy"></i> Copy CSS
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Column 2: Standard CSS Cursors Gallery -->
+      <section class="card gallery-section">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-table-cells"></i> Standard CSS Cursors</h2>
+          <span class="badge">Hover to test, click to copy CSS</span>
+        </div>
+        <div class="card-body">
+          <div class="search-bar-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="cursor-search" placeholder="Search standard cursors... e.g. pointer, resize">
+          </div>
+          
+          <div id="gallery-grid" class="gallery-grid">
+            <!-- Grid items will be injected by JS -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Row 3: Custom URL Cursor Tester -->
+    <section class="card url-tester-section">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-link"></i> Custom URL Cursor Tester</h2>
+      </div>
+      <div class="card-body">
+        <p class="description">Test a custom image file (PNG, SVG, etc.) as your mouse cursor using CSS `url()`. Make sure it's smaller than 128x128 pixels (browser limit, 32x32 recommended).</p>
+        <div class="url-tester-inputs">
+          <div class="input-group">
+            <label for="custom-url-input">Cursor Image URL:</label>
+            <input type="text" id="custom-url-input" class="form-control" placeholder="https://example.com/cursor.png (or use sample below)">
+          </div>
+          <div class="input-group-row">
+            <div class="input-group">
+              <label for="hotspot-x">Hotspot X (px):</label>
+              <input type="number" id="hotspot-x" class="form-control" value="0" min="0" max="128">
+            </div>
+            <div class="input-group">
+              <label for="hotspot-y">Hotspot Y (px):</label>
+              <input type="number" id="hotspot-y" class="form-control" value="0" min="0" max="128">
+            </div>
+          </div>
+        </div>
+        <div class="preset-urls">
+          <span>Sample Targets:</span>
+          <button class="btn btn-outline btn-xs sample-url-btn" data-url="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%23f43f5e' stroke-width='4'/><path d='M16 4v6M16 22v6M4 16h6M22 16h6' stroke='%23f43f5e' stroke-width='3'/></svg>" data-x="16" data-y="16">Target Reticle (SVG)</button>
+          <button class="btn btn-outline btn-xs sample-url-btn" data-url="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M8 4l20 12-9 2 6 9-4 2-6-9-7 6z' fill='%2310b981' stroke='white' stroke-width='2'/></svg>" data-x="8" data-y="4">Green Sword (SVG)</button>
+        </div>
+        <div id="url-test-zone" class="url-test-zone">
+          <p>Hover here to test URL Cursor</p>
+          <code id="url-css-code">cursor: url('...'), auto;</code>
+          <button id="copy-url-css-btn" class="btn btn-outline btn-sm">Copy CSS</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer-bottom">
+    <p>Cursor Lab &copy; 2026. Made with <i class="fa-solid fa-heart" style="color: #ef4444;"></i> for web developers.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
